@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('llista_compra', function (Blueprint $table) {
             $table->id();
+            $table->string('nom');
+            $table->foreignId('propietari_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
         });
     }
